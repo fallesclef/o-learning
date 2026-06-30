@@ -1,0 +1,22 @@
+[Unit]
+Description=O-Learning Next.js App
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/o-learning
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/o-learning/.env
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=10
+
+# 日誌
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=o-learning
+
+[Install]
+WantedBy=multi-user.target
